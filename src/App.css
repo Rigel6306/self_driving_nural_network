@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-gray-400 p-0 m-0
+}
+
+.container{
+  @apply max-w-full h-screen flex justify-center
+}
+
+#roadCanvas{
+  @apply w-200 h-full bg-gray-600
+}

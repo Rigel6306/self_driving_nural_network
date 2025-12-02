@@ -1,0 +1,63 @@
+
+import Controlls from "./controllModel";
+class Car {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    controlls: any;
+    speed: number;
+    acceleration: number;
+    maxSpeed: number;
+    friction: number;
+    angle: number
+    constructor(x: number, y: number, width: number, height: number) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height
+        this.controlls = new Controlls()
+        this.speed = 0
+        this.acceleration = 0.002
+        this.maxSpeed = 2
+        this.friction = 0.00054
+        this.angle = 0
+    }
+    update() {
+        if (this.controlls.forward) this.speed += this.acceleration
+        if (this.controlls.revers) this.speed -= this.acceleration;
+        if (this.speed > this.maxSpeed) this.speed = this.maxSpeed
+        if (this.speed < -this.maxSpeed / 2) this.speed = -this.maxSpeed / 2
+        if (this.speed > 0) this.speed -= this.friction
+        if (this.speed < 0) this.speed += this.friction
+        if (Math.abs(this.speed) < this.friction) this.speed = 0
+
+        if (this.speed != 0) {
+            const flip = this.speed > 0 ? 1 : -1;
+            if (this.controlls.left) this.angle += 0.002 * flip
+            if (this.controlls.right) this.angle -= 0.002 * flip
+        }
+        this.x -= Math.sin(this.angle) * this.speed
+        this.y -= Math.cos(this.angle) * this.speed
+
+    }
+    draw(ctx: CanvasRenderingContext2D) {
+
+        ctx.save()
+        ctx.translate(this.x, this.y)
+        ctx.rotate(-this.angle)
+        ctx.beginPath();
+        ctx.rect(
+            -this.width / 2,
+            -this.height / 2,
+            this.width,
+            this.height
+        )
+        ctx.fill()
+        ctx.restore()
+    }
+
+
+}
+
+export default Car
